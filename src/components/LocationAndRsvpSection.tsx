@@ -114,7 +114,7 @@ export function LocationAndRsvpSection({
           </div>
 
           {/* Venue Quick Links */}
-          <div className="lg:col-span-5 rounded-3xl bg-white/88 dark:bg-[#061433]/82 border border-[#D4AF37]/40 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+          <div className="lg:col-span-5 rounded-3xl bg-white/92 dark:bg-[#061433]/90 border border-[#D4AF37]/40 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
             <div>
               <div className="flex items-center gap-3">
                 <div className="p-2.5 rounded-xl bg-[#D4AF37]/20 text-[#D4AF37]">
@@ -180,7 +180,7 @@ export function LocationAndRsvpSection({
           {/* RSVP Form */}
           <form
             onSubmit={handleRsvpSubmit}
-            className="lg:col-span-7 rounded-3xl bg-white/90 dark:bg-[#061433]/85 border border-[#D4AF37]/45 backdrop-blur-md p-6 sm:p-8 shadow-2xl flex flex-col justify-between"
+            className="lg:col-span-7 rounded-3xl bg-white/94 dark:bg-[#061433]/92 border border-[#D4AF37]/45 p-6 sm:p-8 shadow-2xl flex flex-col justify-between"
           >
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#061433] dark:text-[#FFE08A]">
@@ -290,7 +290,7 @@ export function LocationAndRsvpSection({
           <div className="lg:col-span-5 flex flex-col gap-6">
             <form
               onSubmit={handlePrayerSubmit}
-              className="rounded-3xl bg-white/90 dark:bg-[#061433]/85 border border-[#D4AF37]/45 backdrop-blur-md p-6 sm:p-7 shadow-xl"
+              className="rounded-3xl bg-white/94 dark:bg-[#061433]/92 border border-[#D4AF37]/45 p-6 sm:p-7 shadow-xl"
             >
               <div className="flex items-center gap-2.5">
                 <HeartHandshake className="w-5 h-5 text-[#C8102E] dark:text-[#FFE08A]" />
@@ -332,7 +332,7 @@ export function LocationAndRsvpSection({
             </form>
 
             {/* Closing Invitation Card with Pastor Ramesh & Mrs. Sridevi Photo */}
-            <div className="rounded-3xl bg-white/88 dark:bg-[#061433]/82 border border-[#D4AF37]/45 backdrop-blur-md p-6 text-center shadow-xl flex-1 flex flex-col justify-center">
+            <div className="rounded-3xl bg-white/92 dark:bg-[#061433]/90 border border-[#D4AF37]/45 p-6 text-center shadow-xl flex-1 flex flex-col justify-center">
               <div className="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-full overflow-hidden border-3 border-[#D4AF37] shadow-lg">
                 <img
                   src={CONFIG.assets.pastorsPhoto}

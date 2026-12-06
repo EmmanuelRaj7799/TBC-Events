@@ -13,6 +13,7 @@ interface ChristmasWorldProps {
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   dragRotationRef: React.MutableRefObject<{ x: number; y: number; vx: number; vy: number; isDragging: boolean }>;
   isLightTheme: boolean;
+  paused?: boolean;
 }
 
 function StudioEnvironmentRig({ isLightTheme }: { isLightTheme: boolean }) {
@@ -81,6 +82,7 @@ export function ChristmasWorld({
   pointerRef,
   dragRotationRef,
   isLightTheme,
+  paused = false,
 }: ChristmasWorldProps) {
   const caps = getWebGLCapabilities();
   const [contextLost, setContextLost] = useState(false);
@@ -108,6 +110,7 @@ export function ChristmasWorld({
         aria-hidden="true"
       >
         <Canvas
+          frameloop={paused ? 'demand' : 'always'}
           dpr={caps.isSoftwareGl ? 1 : caps.isMobile ? [1, 1.5] : [1, 2]}
           camera={{ position: [0, 0.25, 5.4], fov: 48, near: 0.1, far: 120 }}
           gl={{

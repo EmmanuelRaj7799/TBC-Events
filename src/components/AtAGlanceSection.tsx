@@ -10,7 +10,7 @@ export function AtAGlanceSection({ lang }: { lang: Language }) {
 
   return (
     <section className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-      <div className="print-only-schedule rounded-3xl bg-white/88 dark:bg-[#061433]/82 border border-[#D4AF37]/40 backdrop-blur-md p-6 sm:p-8 shadow-2xl">
+      <div className="print-only-schedule rounded-3xl bg-white/92 dark:bg-[#061433]/90 border border-[#D4AF37]/40 p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#0B2E7A]/15 dark:border-white/15">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#061433] dark:text-[#FFE08A]">

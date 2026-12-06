@@ -103,7 +103,7 @@ export function ClimaxAndFinaleSections({ lang }: { lang: Language }) {
         className="relative z-10 py-20 sm:py-28 px-4 sm:px-6 max-w-5xl mx-auto text-center"
       >
         <div className="climax-reveal rounded-3xl p-[2px] christmas-highlight-border shadow-[0_0_70px_rgba(200,16,46,0.3)]">
-          <div className="rounded-3xl bg-white/92 dark:bg-[#061433]/88 backdrop-blur-md p-6 sm:p-12">
+          <div className="rounded-3xl bg-white/94 dark:bg-[#061433]/92 p-6 sm:p-12">
             <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#C8102E] dark:text-[#FFE08A]">
               {t.climax.kicker}
             </p>
@@ -138,7 +138,7 @@ export function ClimaxAndFinaleSections({ lang }: { lang: Language }) {
         ref={finaleRef}
         className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto text-center"
       >
-        <div className="finale-reveal rounded-3xl bg-white/80 dark:bg-[#061433]/75 border border-[#D4AF37]/45 backdrop-blur-md p-8 sm:p-14 shadow-2xl">
+        <div className="finale-reveal rounded-3xl bg-white/92 dark:bg-[#061433]/88 border border-[#D4AF37]/45 p-8 sm:p-14 shadow-2xl">
           <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#0B2E7A] dark:text-[#2EC5CE]">
             {t.finale.kicker}
           </p>
@@ -164,7 +164,7 @@ export function ClimaxAndFinaleSections({ lang }: { lang: Language }) {
 
       {/* DAILY DECEMBER BIBLE VERSE CARD */}
       <section className="relative z-10 py-10 px-4 sm:px-6 max-w-3xl mx-auto">
-        <div className="rounded-3xl bg-white/85 dark:bg-[#0B2E7A]/45 border border-[#D4AF37]/40 backdrop-blur-md p-6 sm:p-8 shadow-xl">
+        <div className="rounded-3xl bg-white/92 dark:bg-[#0B2E7A]/80 border border-[#D4AF37]/40 p-6 sm:p-8 shadow-xl">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-[#061433] dark:text-[#FFE08A]">
               <BookOpen className="w-5 h-5 text-[#D4AF37]" />

@@ -9,12 +9,17 @@ import { triggerHaptic } from '../../utils/webgl';
 
 interface EnvelopeExperienceProps {
   lang: Language;
+  onLoaderDone?: () => void;
   onComplete: () => void;
 }
 
 type Phase = 'loading' | 'envelope' | 'opening' | 'card';
 
-export function EnvelopeExperience({ lang, onComplete }: EnvelopeExperienceProps) {
+export function EnvelopeExperience({
+  lang,
+  onLoaderDone,
+  onComplete,
+}: EnvelopeExperienceProps) {
   const t = TRANSLATIONS[lang];
   const [phase, setPhase] = useState<Phase>('loading');
   const [loadPct, setLoadPct] = useState(0);
@@ -22,6 +27,9 @@ export function EnvelopeExperience({ lang, onComplete }: EnvelopeExperienceProps
   const loaderCanvasRef = useRef<HTMLCanvasElement>(null);
 
   const greetingText = t.envelope.greeting;
+
+  const onLoaderDoneRef = useRef(onLoaderDone);
+  onLoaderDoneRef.current = onLoaderDone;
 
   // Phase 1: Golden Particle-Star Loader (swirls into Star of Bethlehem -> bursts)
   useEffect(() => {
@@ -48,21 +56,24 @@ export function EnvelopeExperience({ lang, onComplete }: EnvelopeExperienceProps
       };
     });
 
-    const startTime = performance.now();
-    const duration = 1650;
+    let startTime: number | null = null;
+    const duration = 1050;
     let rafId = 0;
+    let doneTimer = 0;
 
     const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const p = Math.min(1, elapsed / duration);
+      if (startTime === null) startTime = now;
+      const elapsed = Math.max(0, now - startTime);
+      const p = Math.min(1, Math.max(0, elapsed / duration));
       const eased = 1 - Math.pow(1 - p, 3);
       setLoadPct(Math.round(p * 100));
 
       if (ctx) {
         ctx.clearRect(0, 0, 320, 320);
 
-        // Star glow core
-        const glow = ctx.createRadialGradient(160, 160, 2, 160, 160, 110 * eased);
+        // Star glow core (radius clamped >= 1 to prevent negative IndexSizeError)
+        const glowRadius = Math.max(1, 110 * eased);
+        const glow = ctx.createRadialGradient(160, 160, 0.5, 160, 160, glowRadius);
         glow.addColorStop(0, `rgba(255, 224, 138, ${0.75 * eased})`);
         glow.addColorStop(0.5, `rgba(212, 175, 55, ${0.22 * eased})`);
         glow.addColorStop(1, 'rgba(6, 20, 51, 0)');
@@ -92,12 +103,16 @@ export function EnvelopeExperience({ lang, onComplete }: EnvelopeExperienceProps
       if (p < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setPhase('envelope'), 280);
+        onLoaderDoneRef.current?.();
+        doneTimer = window.setTimeout(() => setPhase('envelope'), 160);
       }
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (doneTimer) clearTimeout(doneTimer);
+    };
   }, [phase]);
 
   // Phase 4: Typewriter reveal for greeting
@@ -138,7 +153,7 @@ export function EnvelopeExperience({ lang, onComplete }: EnvelopeExperienceProps
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#061433]/92 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#061433]/96 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Christmas Invitation Opening"

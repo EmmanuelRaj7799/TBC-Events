@@ -40,7 +40,7 @@ function FlipDigitBox({ value, label }: { value: number; label: string }) {
     <div className="flex flex-col items-center">
       <div
         key={formatted}
-        className="animate-flip-digit min-w-[62px] sm:min-w-[78px] px-3 py-2.5 sm:py-3 rounded-xl bg-white/85 dark:bg-[#0B2E7A]/55 border border-[#D4AF37]/55 shadow-[0_10px_28px_rgba(6,20,51,0.25)] backdrop-blur-md text-center"
+        className="animate-flip-digit min-w-[62px] sm:min-w-[78px] px-3 py-2.5 sm:py-3 rounded-xl bg-white/92 dark:bg-[#0B2E7A]/80 border border-[#D4AF37]/55 shadow-[0_10px_28px_rgba(6,20,51,0.25)] text-center"
       >
         <span className="font-serif-title text-2xl sm:text-4xl font-bold tabular-nums text-[#061433] dark:text-[#FFE08A]">
           {formatted}
@@ -191,7 +191,7 @@ export function HeroSection({
             referrerPolicy="no-referrer"
           />
         )}
-        <p className="text-xs font-medium text-[#0B2E7A]/80 dark:text-[#CFE6F7]/80 bg-white/55 dark:bg-[#061433]/55 px-3 py-1 rounded-lg backdrop-blur-xs">
+        <p className="text-xs font-medium text-[#0B2E7A]/85 dark:text-[#CFE6F7]/90 bg-white/75 dark:bg-[#061433]/75 px-3 py-1 rounded-lg">
           {t.hero.dragHint}
         </p>
       </div>
@@ -239,7 +239,7 @@ export function HeroSection({
 
         {/* Live Flip-Clock Countdown to NEXT upcoming event */}
         {nextEvent && countdown && (
-          <div className="mt-7 w-full max-w-xl rounded-2xl bg-white/70 dark:bg-[#061433]/65 border border-[#D4AF37]/40 p-4 sm:p-5 backdrop-blur-md shadow-xl">
+          <div className="mt-7 w-full max-w-xl rounded-2xl bg-white/88 dark:bg-[#061433]/85 border border-[#D4AF37]/40 p-4 sm:p-5 shadow-xl">
             <p className="text-xs sm:text-sm font-medium text-[#0B2E7A] dark:text-[#CFE6F7]">
               {t.hero.countdownLabel}{' '}
               <span className="font-semibold text-[#C8102E] dark:text-[#FFE08A]">

@@ -262,10 +262,10 @@ export function EventOrnamentCard({
         >
           {/* FRONT FACE */}
           <div
-            className={`backface-hidden w-full h-full rounded-3xl p-5 sm:p-7 flex flex-col justify-between border backdrop-blur-md shadow-xl ${
+            className={`backface-hidden w-full h-full rounded-3xl p-5 sm:p-7 flex flex-col justify-between border shadow-xl ${
               event.isHighlight
-                ? 'bg-gradient-to-br from-[#FFFDF7] via-[#FFF3D6] to-[#FDE2E4] dark:from-[#1A0814]/95 dark:via-[#0B2E7A]/90 dark:to-[#061433]/98 border-transparent'
-                : 'bg-white/88 dark:bg-[#061433]/80 border-[#0B2E7A]/15 dark:border-[#D4AF37]/30'
+                ? 'bg-gradient-to-br from-[#FFFDF7] via-[#FFF3D6] to-[#FDE2E4] dark:from-[#1A0814]/96 dark:via-[#0B2E7A]/92 dark:to-[#061433]/98 border-transparent'
+                : 'bg-white/92 dark:bg-[#061433]/88 border-[#0B2E7A]/15 dark:border-[#D4AF37]/30'
             }`}
           >
             <div>

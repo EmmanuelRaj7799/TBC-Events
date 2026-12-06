@@ -38,6 +38,7 @@ export default function App() {
   const [isLightTheme, setIsLightTheme] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [showEnvelope, setShowEnvelope] = useState(true);
+  const [worldReady, setWorldReady] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
@@ -157,22 +158,30 @@ export default function App() {
           : 'bg-[#061433] text-white'
       }`}
     >
-      {/* Living 3D WebGL World (lazy-loaded with 2D fallback) */}
-      <Suspense
-        fallback={
-          <ChristmasWorldFallback2D
+      {/* Living 3D WebGL World (lazy-loaded after Star Loader with 2D fallback) */}
+      {worldReady ? (
+        <Suspense
+          fallback={
+            <ChristmasWorldFallback2D
+              isLightTheme={isLightTheme}
+              prefersReducedMotion={getWebGLCapabilities().prefersReducedMotion}
+            />
+          }
+        >
+          <ChristmasWorld
+            scrollProgressRef={scrollProgressRef}
+            pointerRef={pointerRef}
+            dragRotationRef={dragRotationRef}
             isLightTheme={isLightTheme}
-            prefersReducedMotion={getWebGLCapabilities().prefersReducedMotion}
+            paused={showEnvelope}
           />
-        }
-      >
-        <ChristmasWorld
-          scrollProgressRef={scrollProgressRef}
-          pointerRef={pointerRef}
-          dragRotationRef={dragRotationRef}
+        </Suspense>
+      ) : (
+        <ChristmasWorldFallback2D
           isLightTheme={isLightTheme}
+          prefersReducedMotion={getWebGLCapabilities().prefersReducedMotion}
         />
-      </Suspense>
+      )}
 
       {/* Subtle Cinematic Film Grain Overlay */}
       <div
@@ -185,7 +194,11 @@ export default function App() {
 
       {/* Opening Experience: Star Loader + 3D Velvet Envelope + Typewriter Card */}
       {showEnvelope && (
-        <EnvelopeExperience lang={lang} onComplete={handleEnvelopeComplete} />
+        <EnvelopeExperience
+          lang={lang}
+          onLoaderDone={() => setWorldReady(true)}
+          onComplete={handleEnvelopeComplete}
+        />
       )}
 
       {/* Sticky Glass Navigation + Top Scroll Progress Bar */}

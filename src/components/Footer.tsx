@@ -5,7 +5,7 @@ export function Footer({ lang }: { lang: Language }) {
   const t = TRANSLATIONS[lang];
 
   return (
-    <footer className="relative z-10 mt-10 border-t border-[#D4AF37]/30 bg-white/80 dark:bg-[#040D24]/90 backdrop-blur-md py-12 px-4 sm:px-6 text-center">
+    <footer className="relative z-10 mt-10 border-t border-[#D4AF37]/30 bg-white/90 dark:bg-[#040D24]/95 py-12 px-4 sm:px-6 text-center">
       <div className="max-w-3xl mx-auto flex flex-col items-center">
         <img
           src={CONFIG.assets.logoPng}
