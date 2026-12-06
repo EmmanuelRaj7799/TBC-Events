@@ -104,27 +104,27 @@ export function EventsTimeline({ lang, onShareFeedback }: EventsTimelineProps) {
     <section
       id="events"
       ref={sectionRef}
-      className="relative z-10 py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto"
+      className="relative z-10 py-12 sm:py-24 pl-4 pr-10 sm:px-6 max-w-6xl mx-auto"
     >
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto">
         <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#C8102E] dark:text-[#FFE08A]">
           {t.timeline.kicker}
         </p>
-        <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#061433] dark:text-[#FFE08A] text-balance">
+        <h2 className="mt-2 font-display text-2xl sm:text-5xl font-bold text-[#061433] dark:text-[#FFE08A] text-balance">
           {t.timeline.heading}
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-[#0B2E7A] dark:text-[#CFE6F7] leading-relaxed">
+        <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-[#0B2E7A] dark:text-[#CFE6F7] leading-relaxed">
           {t.timeline.subheading}
         </p>
 
-        <div className="mt-6 flex justify-center">
+        <div className="mt-5 sm:mt-6 flex justify-center">
           <button
             type="button"
             onClick={handleAddAllEvents}
-            className="btn-gold-shimmer min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFE08A] to-[#D4AF37] text-[#061433] font-semibold text-sm sm:text-base shadow-[0_0_24px_rgba(212,175,55,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer"
+            className="btn-gold-shimmer w-full sm:w-auto min-h-[46px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFE08A] to-[#D4AF37] text-[#061433] font-semibold text-sm sm:text-base shadow-[0_0_24px_rgba(212,175,55,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-transform cursor-pointer"
           >
-            <CalendarCheck2 className="w-5 h-5" />
+            <CalendarCheck2 className="w-5 h-5 shrink-0" />
             <span>{t.timeline.addAllCalendar}</span>
           </button>
         </div>

@@ -194,7 +194,13 @@ export function EventOrnamentCard({
     }
 
     const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    const link = document.createElement('a');
+    link.href = waUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     onShareFeedback(t.share.copiedToast);
   };
 
@@ -257,12 +263,11 @@ export function EventOrnamentCard({
         <div
           className={`relative w-full preserve-3d transition-transform duration-700 ${
             flipped ? 'rotate-y-180' : ''
-          }`}
-          style={{ minHeight: event.isHighlight ? '390px' : '375px' }}
+          } ${event.isHighlight ? 'min-h-[345px] sm:min-h-[390px]' : 'min-h-[335px] sm:min-h-[375px]'}`}
         >
           {/* FRONT FACE */}
           <div
-            className={`backface-hidden w-full h-full rounded-3xl p-5 sm:p-7 flex flex-col justify-between border shadow-xl ${
+            className={`backface-hidden w-full h-full rounded-3xl p-4 sm:p-7 flex flex-col justify-between border shadow-xl ${
               event.isHighlight
                 ? 'bg-gradient-to-br from-[#FFFDF7] via-[#FFF3D6] to-[#FDE2E4] dark:from-[#1A0814]/96 dark:via-[#0B2E7A]/92 dark:to-[#061433]/98 border-transparent'
                 : 'bg-white/92 dark:bg-[#061433]/88 border-[#0B2E7A]/15 dark:border-[#D4AF37]/30'
@@ -329,8 +334,8 @@ export function EventOrnamentCard({
             </div>
 
             {/* Bottom Actions */}
-            <div className="mt-5 pt-4 border-t border-[#0B2E7A]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-[#0B2E7A]/10 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <a
                   href={event.directionsUrl}
                   target="_blank"
@@ -339,18 +344,18 @@ export function EventOrnamentCard({
                     e.stopPropagation();
                     triggerHaptic(12);
                   }}
-                  className="btn-gold-shimmer min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#FFE08A] text-[#061433] text-xs sm:text-sm font-semibold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform whitespace-nowrap"
+                  className="btn-gold-shimmer flex-1 sm:flex-initial min-h-[42px] sm:min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#FFE08A] text-[#061433] text-xs sm:text-sm font-semibold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-transform whitespace-nowrap"
                 >
-                  <MapPin className="w-4 h-4" />
+                  <MapPin className="w-4 h-4 shrink-0" />
                   <span>{t.timeline.getDirections}</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={handleAddCalendarClick}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B2E7A]/10 dark:bg-white/10 text-[#061433] dark:text-[#F8FAFC] text-xs sm:text-sm font-medium hover:bg-[#D4AF37]/20 transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex-1 sm:flex-initial min-h-[42px] sm:min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-[#0B2E7A]/10 dark:bg-white/10 text-[#061433] dark:text-[#F8FAFC] text-xs sm:text-sm font-medium hover:bg-[#D4AF37]/20 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <CalendarPlus className="w-4 h-4 text-[#D4AF37]" />
+                  <CalendarPlus className="w-4 h-4 shrink-0 text-[#D4AF37]" />
                   <span>{t.timeline.addToCalendar}</span>
                 </button>
 
@@ -358,13 +363,13 @@ export function EventOrnamentCard({
                   type="button"
                   onClick={handleShare}
                   aria-label={`${t.timeline.shareEvent} ${title}`}
-                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3 py-2 rounded-xl bg-[#0B2E7A]/10 dark:bg-white/10 text-[#061433] dark:text-[#F8FAFC] hover:bg-[#D4AF37]/20 transition-colors cursor-pointer"
+                  className="min-h-[42px] min-w-[42px] sm:min-h-[44px] sm:min-w-[44px] inline-flex items-center justify-center px-2.5 sm:px-3 py-2 rounded-xl bg-[#0B2E7A]/10 dark:bg-white/10 text-[#061433] dark:text-[#F8FAFC] hover:bg-[#D4AF37]/20 transition-colors cursor-pointer"
                 >
                   <Share2 className="w-4 h-4 text-[#D4AF37]" />
                 </button>
               </div>
 
-              <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-[#CFE6F7]/70">
+              <span className="inline-flex items-center justify-center sm:justify-start gap-1 text-xs text-slate-500 dark:text-[#CFE6F7]/70">
                 <RotateCw className="w-3.5 h-3.5" />
                 <span>{t.timeline.flipHint}</span>
               </span>
@@ -372,7 +377,7 @@ export function EventOrnamentCard({
           </div>
 
           {/* BACK FACE (Full Details & Both Calendar Options) */}
-          <div className="backface-hidden rotate-y-180 absolute inset-0 w-full h-full rounded-3xl p-6 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-[#0B2E7A] to-[#061433] text-white border-2 border-[#D4AF37] shadow-2xl">
+          <div className="backface-hidden rotate-y-180 absolute inset-0 w-full h-full rounded-3xl p-4 sm:p-7 flex flex-col justify-between bg-gradient-to-br from-[#0B2E7A] to-[#061433] text-white border-2 border-[#D4AF37] shadow-2xl overflow-y-auto">
             <div className="text-left">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold tracking-wider text-[#FFE08A]">

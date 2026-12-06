@@ -180,7 +180,7 @@ export function EnvelopeExperience({
           >
             <canvas
               ref={loaderCanvasRef}
-              className="w-60 h-60 sm:w-72 sm:h-72"
+              className="w-52 h-52 sm:w-72 sm:h-72"
               aria-hidden="true"
             />
             <p className="font-serif-title text-sm tracking-widest text-[#FFE08A] mt-2">
@@ -215,7 +215,7 @@ export function EnvelopeExperience({
                   : { duration: 0.5 }
               }
               style={{ perspective: 1200, transformStyle: 'preserve-3d' }}
-              className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-[4/3] cursor-pointer select-none"
+              className="relative w-full max-w-[300px] sm:max-w-[400px] aspect-[4/3] cursor-pointer select-none"
               onClick={handleOpenEnvelope}
             >
               {/* Rising Gilded Card inside envelope */}
@@ -223,7 +223,7 @@ export function EnvelopeExperience({
                 initial={{ y: 12, opacity: 0 }}
                 animate={
                   phase === 'opening'
-                    ? { y: -120, opacity: 1, scale: 1.06 }
+                    ? { y: -88, opacity: 1, scale: 1.04 }
                     : { y: 12, opacity: 0 }
                 }
                 transition={{ delay: 0.35, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
@@ -341,29 +341,29 @@ export function EnvelopeExperience({
             animate={{ opacity: 1, scale: 1, rotateX: 0 }}
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-xl rounded-2xl bg-gradient-to-br from-[#0B2E7A]/95 via-[#061433]/98 to-[#040D24] border-2 border-[#D4AF37] p-6 sm:p-10 text-center shadow-[0_30px_90px_rgba(0,0,0,0.75)]"
+            className="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-gradient-to-br from-[#0B2E7A]/95 via-[#061433]/98 to-[#040D24] border-2 border-[#D4AF37] p-5 sm:p-10 text-center shadow-[0_30px_90px_rgba(0,0,0,0.75)]"
           >
-            <div className="flex items-center justify-center gap-4 mb-5">
+            <div className="flex items-center justify-center gap-3.5 sm:gap-4 mb-4 sm:mb-5">
               <img
                 src={CONFIG.assets.logoPng}
                 alt={CONFIG.churchName}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#D4AF37] object-cover shadow-lg"
+                className="w-14 h-14 sm:w-20 sm:h-20 rounded-full border-2 border-[#D4AF37] object-cover shadow-lg"
                 referrerPolicy="no-referrer"
               />
               <img
                 src={CONFIG.assets.pastorsPhoto}
                 alt={CONFIG.hostsTitleCase}
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#FFE08A] object-cover shadow-lg"
+                className="w-14 h-14 sm:w-20 sm:h-20 rounded-full border-2 border-[#FFE08A] object-cover shadow-lg"
                 referrerPolicy="no-referrer"
               />
             </div>
 
-            <h2 className="font-display text-xl sm:text-2xl gold-shimmer-text tracking-wide mb-4">
+            <h2 className="font-display text-lg sm:text-2xl gold-shimmer-text tracking-wide mb-3 sm:mb-4">
               {CONFIG.churchName}
             </h2>
 
-            <div className="min-h-[155px] sm:min-h-[145px] flex items-center justify-center">
-              <p className="whitespace-pre-line text-base sm:text-lg leading-relaxed text-[#F8FAFC] font-light">
+            <div className="min-h-[120px] sm:min-h-[145px] flex items-center justify-center">
+              <p className="whitespace-pre-line text-sm sm:text-lg leading-relaxed text-[#F8FAFC] font-light">
                 {greetingText.slice(0, typedChars)}
               </p>
             </div>

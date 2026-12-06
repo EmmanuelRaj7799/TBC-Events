@@ -37,16 +37,16 @@ interface HeroSectionProps {
 function FlipDigitBox({ value, label }: { value: number; label: string }) {
   const formatted = String(value).padStart(2, '0');
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center min-w-0 flex-1 sm:flex-initial">
       <div
         key={formatted}
-        className="animate-flip-digit min-w-[62px] sm:min-w-[78px] px-3 py-2.5 sm:py-3 rounded-xl bg-white/92 dark:bg-[#0B2E7A]/80 border border-[#D4AF37]/55 shadow-[0_10px_28px_rgba(6,20,51,0.25)] text-center"
+        className="animate-flip-digit w-full sm:w-auto min-w-0 sm:min-w-[78px] px-1.5 sm:px-3 py-2 sm:py-3 rounded-xl bg-white/92 dark:bg-[#0B2E7A]/80 border border-[#D4AF37]/55 shadow-[0_10px_28px_rgba(6,20,51,0.25)] text-center"
       >
-        <span className="font-serif-title text-2xl sm:text-4xl font-bold tabular-nums text-[#061433] dark:text-[#FFE08A]">
+        <span className="font-serif-title text-xl sm:text-4xl font-bold tabular-nums text-[#061433] dark:text-[#FFE08A]">
           {formatted}
         </span>
       </div>
-      <span className="mt-1.5 text-xs font-medium tracking-wide text-[#0B2E7A] dark:text-[#CFE6F7]">
+      <span className="mt-1 sm:mt-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-[#0B2E7A] dark:text-[#CFE6F7] truncate max-w-full">
         {label}
       </span>
     </div>
@@ -71,6 +71,8 @@ export function HeroSection({
 
   const [now, setNow] = useState(() => new Date());
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const canFullscreen =
+    typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 1000);
@@ -172,39 +174,39 @@ export function HeroSection({
   return (
     <section
       id="home"
-      className="relative z-10 min-h-screen flex flex-col items-center justify-between pt-6 sm:pt-8 pb-8 px-4 sm:px-6 text-center"
+      className="relative z-10 min-h-[100dvh] flex flex-col items-center justify-between pt-4 sm:pt-8 pb-6 sm:pb-8 pl-4 pr-10 sm:px-6 text-center"
     >
-      {/* Interactive 3D Medallion Stage (transparent over Canvas, or 2D fallback emblem) */}
+      {/* Interactive 3D Medallion Stage (centered box so mobile users can still swipe page edges to scroll) */}
       <div
         onPointerDown={onDragStart}
         onPointerMove={onDragMove}
         onPointerUp={onDragEnd}
         onPointerCancel={onDragEnd}
-        className="w-full max-w-md h-[250px] sm:h-[290px] flex flex-col items-center justify-end cursor-grab active:cursor-grabbing touch-none select-none"
+        className="w-[240px] sm:w-full sm:max-w-md h-[205px] sm:h-[290px] flex flex-col items-center justify-end cursor-grab active:cursor-grabbing touch-none select-none"
         title={t.hero.dragHint}
       >
         {(!caps.hasWebGL || caps.prefersReducedMotion) && (
           <img
             src={CONFIG.assets.logoPng}
             alt={CONFIG.churchName}
-            className="w-40 h-40 sm:w-48 sm:h-48 rounded-full border-4 border-[#D4AF37] shadow-[0_0_45px_rgba(212,175,55,0.4)] object-cover mb-2"
+            className="w-36 h-36 sm:w-48 sm:h-48 rounded-full border-4 border-[#D4AF37] shadow-[0_0_45px_rgba(212,175,55,0.4)] object-cover mb-2"
             referrerPolicy="no-referrer"
           />
         )}
-        <p className="text-xs font-medium text-[#0B2E7A]/85 dark:text-[#CFE6F7]/90 bg-white/75 dark:bg-[#061433]/75 px-3 py-1 rounded-lg">
+        <p className="text-[11px] sm:text-xs font-medium text-[#0B2E7A]/85 dark:text-[#CFE6F7]/90 bg-white/75 dark:bg-[#061433]/75 px-3 py-1 rounded-lg">
           {t.hero.dragHint}
         </p>
       </div>
 
       {/* Center Typography & Live Countdown */}
-      <div className="max-w-4xl mx-auto flex flex-col items-center mt-1">
-        <p className="font-serif-title text-sm sm:text-base font-semibold tracking-[0.18em] uppercase text-[#0B2E7A] dark:text-[#CFE6F7]">
+      <div className="w-full max-w-4xl mx-auto flex flex-col items-center mt-1">
+        <p className="font-serif-title text-xs sm:text-base font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#0B2E7A] dark:text-[#CFE6F7]">
           {t.hero.subtitle}
         </p>
 
         <h1
           ref={titleRef}
-          className={`mt-2 font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-balance ${
+          className={`mt-1.5 sm:mt-2 font-display text-2xl sm:text-5xl lg:text-6xl font-bold leading-tight text-balance ${
             isLightTheme ? 'gold-shimmer-text-light' : 'gold-shimmer-text'
           }`}
         >
@@ -219,16 +221,16 @@ export function HeroSection({
           ))}
         </h1>
 
-        <p className="mt-2 font-script text-2xl sm:text-4xl text-[#C8102E] dark:text-[#FFE08A]">
+        <p className="mt-1.5 sm:mt-2 font-script text-2xl sm:text-4xl text-[#C8102E] dark:text-[#FFE08A]">
           {t.hero.hostsLine}
         </p>
 
         <p
           ref={verseRef}
-          className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#061433]/90 dark:text-[#E2F1FF]/90 font-normal"
+          className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-base leading-relaxed text-[#061433]/90 dark:text-[#E2F1FF]/90 font-normal px-1"
         >
           {verseWords.map((w, idx) => (
-            <span key={idx} className="split-word inline-block mr-[0.28em]">
+            <span key={idx} className="split-word inline-block mr-[0.26em]">
               {w}
             </span>
           ))}
@@ -239,34 +241,34 @@ export function HeroSection({
 
         {/* Live Flip-Clock Countdown to NEXT upcoming event */}
         {nextEvent && countdown && (
-          <div className="mt-7 w-full max-w-xl rounded-2xl bg-white/88 dark:bg-[#061433]/85 border border-[#D4AF37]/40 p-4 sm:p-5 shadow-xl">
-            <p className="text-xs sm:text-sm font-medium text-[#0B2E7A] dark:text-[#CFE6F7]">
+          <div className="mt-5 sm:mt-7 w-full max-w-xl rounded-2xl bg-white/88 dark:bg-[#061433]/85 border border-[#D4AF37]/40 p-3.5 sm:p-5 shadow-xl">
+            <p className="text-xs sm:text-sm font-medium text-[#0B2E7A] dark:text-[#CFE6F7] leading-snug">
               {t.hero.countdownLabel}{' '}
               <span className="font-semibold text-[#C8102E] dark:text-[#FFE08A]">
                 {lang === 'te' ? nextEvent.titleTe : nextEvent.titleEn}
               </span>
             </p>
-            <div className="mt-3 flex items-center justify-center gap-2.5 sm:gap-4">
+            <div className="mt-2.5 sm:mt-3 flex items-center justify-center gap-1.5 sm:gap-4">
               <FlipDigitBox value={countdown.days} label={t.hero.days} />
-              <span className="text-xl font-bold text-[#D4AF37] pb-5">:</span>
+              <span className="hidden sm:inline text-xl font-bold text-[#D4AF37] pb-5">:</span>
               <FlipDigitBox value={countdown.hours} label={t.hero.hours} />
-              <span className="text-xl font-bold text-[#D4AF37] pb-5">:</span>
+              <span className="hidden sm:inline text-xl font-bold text-[#D4AF37] pb-5">:</span>
               <FlipDigitBox value={countdown.minutes} label={t.hero.minutes} />
-              <span className="text-xl font-bold text-[#D4AF37] pb-5">:</span>
+              <span className="hidden sm:inline text-xl font-bold text-[#D4AF37] pb-5">:</span>
               <FlipDigitBox value={countdown.seconds} label={t.hero.seconds} />
             </div>
           </div>
         )}
 
         {/* Primary Hero Action + Utility Strip */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => {
               triggerHaptic(15);
               onJumpToNextEvent(nextEvent?.id);
             }}
-            className="btn-gold-shimmer min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFE08A] to-[#D4AF37] text-[#061433] font-semibold text-sm sm:text-base shadow-[0_0_24px_rgba(212,175,55,0.4)] hover:scale-[1.03] active:scale-[0.98] transition-transform cursor-pointer"
+            className="btn-gold-shimmer w-full sm:w-auto min-h-[46px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFE08A] to-[#D4AF37] text-[#061433] font-semibold text-sm sm:text-base shadow-[0_0_24px_rgba(212,175,55,0.4)] hover:scale-[1.03] active:scale-[0.98] transition-transform cursor-pointer"
           >
             <Sparkles className="w-4 h-4" />
             <span>{t.hero.jumpToNext}</span>
@@ -274,7 +276,7 @@ export function HeroSection({
         </div>
 
         {/* Utility Controls Toolbar (Language, Theme, Music, Fullscreen, Replay) */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 no-print">
+        <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 no-print">
           <button
             type="button"
             onClick={() => {
@@ -329,21 +331,23 @@ export function HeroSection({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            aria-label={isFullscreen ? t.controls.exitFullscreen : t.controls.fullscreen}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-[#0B2E7A]/55 border border-[#0B2E7A]/15 dark:border-white/15 text-xs sm:text-sm font-medium text-[#061433] dark:text-[#F8FAFC] hover:border-[#D4AF37] transition-colors cursor-pointer"
-          >
-            {isFullscreen ? (
-              <Minimize2 className="w-4 h-4 text-[#D4AF37]" />
-            ) : (
-              <Maximize2 className="w-4 h-4 text-[#D4AF37]" />
-            )}
-            <span className="hidden sm:inline">
-              {isFullscreen ? t.controls.exitFullscreen : t.controls.fullscreen}
-            </span>
-          </button>
+          {canFullscreen && (
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-label={isFullscreen ? t.controls.exitFullscreen : t.controls.fullscreen}
+              className="min-h-[42px] sm:min-h-[44px] inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-white/80 dark:bg-[#0B2E7A]/55 border border-[#0B2E7A]/15 dark:border-white/15 text-xs sm:text-sm font-medium text-[#061433] dark:text-[#F8FAFC] hover:border-[#D4AF37] transition-colors cursor-pointer"
+            >
+              {isFullscreen ? (
+                <Minimize2 className="w-4 h-4 text-[#D4AF37]" />
+              ) : (
+                <Maximize2 className="w-4 h-4 text-[#D4AF37]" />
+              )}
+              <span className="hidden sm:inline">
+                {isFullscreen ? t.controls.exitFullscreen : t.controls.fullscreen}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -351,7 +355,7 @@ export function HeroSection({
               triggerHaptic(12);
               onReplayInvitation();
             }}
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-[#0B2E7A]/55 border border-[#0B2E7A]/15 dark:border-white/15 text-xs sm:text-sm font-medium text-[#061433] dark:text-[#F8FAFC] hover:border-[#D4AF37] transition-colors cursor-pointer"
+            className="min-h-[42px] sm:min-h-[44px] inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-white/80 dark:bg-[#0B2E7A]/55 border border-[#0B2E7A]/15 dark:border-white/15 text-xs sm:text-sm font-medium text-[#061433] dark:text-[#F8FAFC] hover:border-[#D4AF37] transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4 text-[#D4AF37]" />
             <span>{t.controls.replayInvite}</span>
@@ -363,7 +367,7 @@ export function HeroSection({
       <a
         href="#events"
         onClick={() => triggerHaptic(10)}
-        className="mt-8 flex flex-col items-center gap-1.5 text-xs font-medium text-[#0B2E7A] dark:text-[#CFE6F7] hover:text-[#D4AF37] transition-colors"
+        className="mt-5 sm:mt-8 flex flex-col items-center gap-1 text-xs font-medium text-[#0B2E7A] dark:text-[#CFE6F7] hover:text-[#D4AF37] transition-colors"
       >
         <span>{t.hero.scrollDown}</span>
         <span className="inline-flex animate-bounce text-[#D4AF37]" aria-hidden="true">

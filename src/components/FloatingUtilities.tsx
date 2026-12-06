@@ -58,7 +58,13 @@ export function FloatingUtilities({
     }
 
     const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    const link = document.createElement('a');
+    link.href = waUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
     onShareFeedback(t.share.copiedToast);
   };
 
@@ -69,15 +75,15 @@ export function FloatingUtilities({
   return (
     <div className="floating-utilities no-print">
       {/* Bottom-left Floating Share + Music Controls */}
-      <div className="fixed bottom-5 left-4 sm:left-6 z-40 flex items-center gap-2">
+      <div className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-3 sm:left-6 z-40 flex items-center gap-2 max-w-[calc(100vw-5.25rem)]">
         <button
           type="button"
           onClick={handleFloatingShare}
           aria-label={t.share.floatingLabel}
-          className="min-h-[48px] inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0F7B4A] hover:bg-[#12965B] text-white font-semibold text-sm shadow-[0_8px_24px_rgba(0,0,0,0.45)] border border-[#FFE08A]/50 active:scale-95 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFE08A]"
+          className="min-h-[44px] sm:min-h-[48px] inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-[#0F7B4A] hover:bg-[#12965B] text-white font-semibold text-xs sm:text-sm shadow-[0_8px_24px_rgba(0,0,0,0.45)] border border-[#FFE08A]/50 active:scale-95 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFE08A] truncate"
         >
-          <Share2 className="w-4 h-4" />
-          <span>{t.share.floatingLabel}</span>
+          <Share2 className="w-4 h-4 shrink-0" />
+          <span className="truncate">{t.share.floatingLabel}</span>
         </button>
 
         <button
@@ -88,7 +94,7 @@ export function FloatingUtilities({
           }}
           aria-label={isMusicPlaying ? t.controls.musicOn : t.controls.musicOff}
           title={isMusicPlaying ? t.controls.musicOn : t.controls.musicOff}
-          className="min-h-[48px] min-w-[48px] inline-flex items-center justify-center gap-1.5 px-3 rounded-full bg-[#061433]/90 text-[#FFE08A] border border-[#D4AF37]/60 shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:border-[#FFE08A] active:scale-95 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFE08A]"
+          className="min-h-[44px] min-w-[44px] sm:min-h-[48px] sm:min-w-[48px] shrink-0 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-full bg-[#061433]/92 text-[#FFE08A] border border-[#D4AF37]/60 shadow-[0_8px_24px_rgba(0,0,0,0.45)] hover:border-[#FFE08A] active:scale-95 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFE08A]"
         >
           {isMusicPlaying ? (
             <>
@@ -111,7 +117,7 @@ export function FloatingUtilities({
           type="button"
           onClick={handleBackToTop}
           aria-label="Back to top"
-          className={`fixed bottom-5 right-4 sm:right-6 z-40 w-13 h-13 rounded-full bg-[#061433]/90 text-[#FFE08A] shadow-[0_0_24px_rgba(212,175,55,0.45)] flex items-center justify-center cursor-pointer transition-transform duration-500 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#FFE08A] ${
+          className={`fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3 sm:right-6 z-40 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-[#061433]/92 text-[#FFE08A] shadow-[0_0_24px_rgba(212,175,55,0.45)] flex items-center justify-center cursor-pointer transition-transform duration-500 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#FFE08A] ${
             shootingUp ? '-translate-y-16 opacity-0' : 'translate-y-0 opacity-100'
           }`}
         >
