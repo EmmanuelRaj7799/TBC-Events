@@ -42,6 +42,16 @@ export function LocationAndRsvpSection({
       : `https://wa.me/?text=${encoded}`;
   };
 
+  const openWhatsAppUrl = (url: string) => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const handleRsvpSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     triggerHaptic([15, 20]);
@@ -61,7 +71,7 @@ export function LocationAndRsvpSection({
       .filter(Boolean)
       .join('\n\n');
 
-    window.open(buildWhatsAppLink(waMsg), '_blank', 'noopener,noreferrer');
+    openWhatsAppUrl(buildWhatsAppLink(waMsg));
   };
 
   const handlePrayerSubmit = (e: React.FormEvent) => {
@@ -77,7 +87,7 @@ export function LocationAndRsvpSection({
       .filter(Boolean)
       .join('\n\n');
 
-    window.open(buildWhatsAppLink(waMsg), '_blank', 'noopener,noreferrer');
+    openWhatsAppUrl(buildWhatsAppLink(waMsg));
   };
 
   const { lat, lng } = CONFIG.churchCoordinates;

@@ -24,10 +24,21 @@ export function Footer({ lang }: { lang: Language }) {
           {t.footer.wish}
         </p>
         <p className="mt-4 text-xs sm:text-sm font-medium text-[#061433]/80 dark:text-[#CFE6F7]/85">
-          {t.footer.contactLabel}: {CONFIG.pastorPhonePlaceholder}
+          {t.footer.contactLabel}:{' '}
+          <a
+            href={`https://wa.me/${CONFIG.pastorWhatsAppDigits}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-[#D4AF37]/60 underline-offset-4 hover:text-[#D4AF37] transition-colors"
+          >
+            {CONFIG.pastorPhonePlaceholder}
+          </a>
         </p>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
           {t.footer.copyright}
+        </p>
+        <p className="mt-3 text-xs font-medium tracking-wider text-[#0B2E7A]/80 dark:text-[#FFE08A]/85">
+          Created by A&amp;I Nexus
         </p>
       </div>
     </footer>

@@ -50,10 +50,10 @@ export const CONFIG = {
   hostsTitleCase: 'Pastor Ramesh & Mrs. Sridevi',
   hostsTe: 'పాస్టర్ రమేష్ & శ్రీమతి శ్రీదేవి',
 
-  /** Replace with actual pastor WhatsApp number (with country code, digits only, e.g., "919849012345") */
-  pastorWhatsAppDigits: '',
+  /** Pastor WhatsApp number (with country code, digits only) */
+  pastorWhatsAppDigits: '919989641793',
   /** Displayed contact label in footer */
-  pastorPhonePlaceholder: '[PASTOR PHONE PLACEHOLDER]',
+  pastorPhonePlaceholder: '+91 99896 41793',
 
   /** YouTube background music video ID (from https://www.youtube.com/watch?v=ZiTaD6O9aJs) */
   youtubeMusicVideoId: 'ZiTaD6O9aJs',
